@@ -1,7 +1,10 @@
+
 import streamlit as st
 import random
-from unit1_data import unit1_questions as unit1
-from unit2_data import unit2_questions as unit2
+from unit1 import unit1_questions as unit1
+from unit2 import unit2_questions as unit2
+from unit3 import unit3_questions as unit3
+from unit4 import unit4_questions as unit4
 
 st.title("🔬 منصة اختبارات العلوم - الصف السادس الابتدائي (الترم الأول)")
 
@@ -35,9 +38,11 @@ if is_demo:
     num = 3
 else:
     units_map = {
-        "القسم الأول: الاحتراق والتنفس والهضم والدورة الدموية والإخراج": unit1,
+        "القسم الأول: الاحتراق والتنفس والهضم والإخراج": unit1,
         "القسم الثاني: البناء الضوئي والسلاسل الغذائية والمحاليل": unit2,
-        "🌟 امتحان شامل على منهج الترم الأول بالكامل": unit1 + unit2
+        "المراجعة الشاملة (الجزء الأول)": unit3,
+        "المراجعة الشاملة (الجزء الثاني)": unit4,
+        "🌟 امتحان شامل على المنهج بالكامل (340 سؤال)": unit1 + unit2 + unit3 + unit4
     }
     selected_unit = st.selectbox("اختر القسم الدراسي:", list(units_map.keys()))
     current_pool = units_map[selected_unit]
@@ -77,4 +82,4 @@ if submitted:
     st.metric(f"🏆 نتيجة الطالب: {name_display}", f"{score} / {len(st.session_state.quiz)}")
 
     if is_demo:
-        st.warning("🌟 أعجبتك التجربة؟ اشترك الآن لفتح بنك الأسئلة الكامل (200 سؤال + امتحانات شاملة) عبر واتساب: 01227125491")
+        st.warning("🌟 أعجبتك التجربة؟ اشترك الآن لفتح بنك الأسئلة الكامل (340 سؤال + امتحانات شاملة) عبر واتساب: 01227125491")
